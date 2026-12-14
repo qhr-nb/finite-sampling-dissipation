@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{hyperref}
+\title{Supplemental Material for ``Finite Sampling Cannot Bound Dissipation in a Rotating Diffusion''}
+\author{Author information to be supplied}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Stationary state and continuous-time entropy production}
+The drift matrix is $A=-\gamma I+\omega J$, with $J^T=-J$ and $J^2=-I$. The stationary covariance $C$ solves the Lyapunov equation $AC+CA^T+2DI=0$. Since $A+A^T=-2\gamma I$, the solution is $C=(D/\gamma)I$. Therefore
+\[
+\rho(\bm x)=\frac{\gamma}{2\pi D}\exp\!\left(-\frac{\gamma|\bm x|^2}{2D}\right),\qquad
+\bm j=A\bm x\rho-D\nabla\rho=\omega J\bm x\rho.
+\]
+The steady-state entropy production in units of $k_{\rm B}$ per unit time is
+\[
+\frac{\sigma}{k_{\rm B}}=\int\frac{\bm j^TD^{-1}\bm j}{\rho}\,d\bm x
+=\frac{\omega^2}{D}\langle|\bm X|^2\rangle=\frac{2\omega^2}{\gamma}.
+\]
+
+\section{Exact one-step sampled irreversibility}
+For a time step $\Delta$, define $r=e^{-\gamma\Delta}$, $q=(D/\gamma)(1-r^2)$, and $A_\Delta=rR(\omega\Delta)$. The transition density is $p(\bm y|\bm x)=\mathcal N(\bm y;A_\Delta\bm x,qI)$. Since the sampled variables are even under time reversal, the reverse stationary transition has mean $A_\Delta^T\bm x$ and the same covariance. The mean one-step log-likelihood ratio is the mean Gaussian KL divergence
+\begin{align*}
+\mathbb E\log\frac{p(\bm X_{n+1}|\bm X_n)}{p^R(\bm X_{n+1}|\bm X_n)}
+&=\frac{1}{2q}\mathbb E\left[|(A_\Delta-A_\Delta^T)\bm X_n|^2\right]\\
+&=\frac{D/\gamma}{2q}\operatorname{Tr}\left[(A_\Delta-A_\Delta^T)^T(A_\Delta-A_\Delta^T)\right]\\
+&=\frac{4r^2\sin^2(\omega\Delta)}{1-r^2}.
+\end{align*}
+Dividing by $\Delta$ yields Eq. (3) of the Letter. This expression depends only on $\omega\Delta$ modulo $\pi$ and is zero when $\omega\Delta\in\pi\mathbb Z$.
+
+\section{Relative entropy for a finite irregular schedule}
+Let the fixed observation intervals be $\Delta_j=t_j-t_{j-1}>0$. Under frequency $\omega$, the $j$th transition has mean matrix $A_j(\omega)=e^{-\gamma\Delta_j}R(\omega\Delta_j)$ and covariance $q_jI$, where $q_j=(D/\gamma)(1-e^{-2\gamma\Delta_j})$. Under the equilibrium reference $\omega=0$, the covariance and stationary initial density are unchanged, and the transition mean matrix is $A_j(0)=e^{-\gamma\Delta_j}I$. The chain rule for relative entropy and the Gaussian identity
+\[
+D_{\rm KL}\bigl(\mathcal N(\mu_1,qI)\Vert\mathcal N(\mu_0,qI)\bigr)
+=\frac{|\mu_1-\mu_0|^2}{2q}
+\]
+give
+\begin{align*}
+D_{\rm KL}(P_\omega^{\rm samp}\Vert P_0^{\rm samp})
+&=\sum_j \frac{1}{2q_j}\mathbb E_\omega\left[|(A_j(\omega)-A_j(0))\bm X_{t_{j-1}}|^2\right]\\
+&=\sum_j \frac{4e^{-2\gamma\Delta_j}}{1-e^{-2\gamma\Delta_j}}
+\sin^2\!\left(\frac{\omega\Delta_j}{2}\right).
+\end{align*}
+Here the expectation uses the stationary covariance $(D/\gamma)I$, which is identical for every $\omega$.
+
+\section{Simultaneous near-alias sequence}
+For any finite list of real numbers $\alpha_1,\ldots,\alpha_m$, simultaneous Diophantine approximation gives integers $q_n\to\infty$ for which $\max_j\|q_n\alpha_j\|_{\mathbb R/\mathbb Z}\to0$. If all $\alpha_j$ are rational, take multiples of a common denominator. Otherwise the usual simultaneous approximation theorem supplies an unbounded sequence of denominators with errors tending to zero. Set $\alpha_j=\Delta_j/\tau$ for any fixed reference time $\tau>0$ and $\omega_n=2\pi q_n/\tau$. Then each $\omega_n\Delta_j$ approaches $2\pi\mathbb Z$. The finite sum above tends to zero, while $2\omega_n^2/\gamma$ diverges. Pinsker's inequality, $\|P-Q\|_{\rm TV}\leq\sqrt{D_{\rm KL}(P\Vert Q)/2}$, then gives convergence in total variation. For any fixed finite number of independent repetitions the KL divergence is multiplied by that number, so it still tends to zero.
+
+\section{Numerical check}
+The script \texttt{verify\_and\_plot.py} uses exact Gaussian transitions. With random seed 87421, it draws $10^6$ independent pairs with $\gamma=0.8$, $D=1.2$, $\Delta=0.3$, and $\omega=2.3$. The one-step log-likelihood ratio has sample mean $2.62815295$ nats and estimated standard error $0.00348437$ nats, compared with the exact $2.63071852$ nats. The figure's nonuniform schedule is $t=(0,0.31,\sqrt{2},2.05,2.77)$ with $\gamma=1$. It evaluates the closed-form path KL for $\omega=2\pi q$, $q=1,\ldots,10^6$.
+
+\end{document}

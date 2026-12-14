@@ -1,0 +1,14 @@
+Dear Editors,
+
+Please consider the enclosed manuscript, “Finite Sampling Cannot Bound Dissipation in a Rotating Diffusion,” for publication as a Letter in Physical Review Letters.
+
+The work identifies an exact limit on thermodynamic inference from finite-rate trajectory measurements. In a fully observed isotropic Ornstein-Uhlenbeck diffusion, the continuous-time entropy production grows quadratically with rotational frequency. We derive the exact sampled path law and show both exact frequency aliases for uniform sampling and arbitrarily close aliases for every finite nonuniform deterministic schedule. The latter follows from simultaneous Diophantine approximation and implies that the sampled data alone cannot uniformly exclude arbitrarily large dissipation without an independent frequency cutoff.
+
+The result connects stochastic thermodynamics, information-theoretic inference, and sampling theory. It complements existing lower-bound methods and finite-rate generator-reconstruction results by identifying what finite trajectory data cannot establish, even in an exactly solvable model with every coordinate observed. The manuscript is within the PRL Letter length limit. Its AI-use disclosure is included in the manuscript, consistent with APS policy.
+
+[Submitting author(s) should complete author information, confirm originality and exclusive submission, and revise this letter to reflect the final manuscript and any relevant submission history.]
+
+Sincerely,
+[Corresponding author]
+[Institution]
+[Email]

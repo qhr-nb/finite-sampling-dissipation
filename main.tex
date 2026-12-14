@@ -1,0 +1,90 @@
+\documentclass[aps,prl,reprint,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,bm}
+\usepackage{hyperref}
+\graphicspath{{figures/}}
+\hypersetup{hidelinks}
+
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+
+\title{Finite Sampling Cannot Bound Dissipation in a Rotating Diffusion}
+
+\author{Author information to be supplied}
+\affiliation{Affiliation to be supplied}
+
+\date{\today}
+
+\begin{abstract}
+Thermodynamic inference from trajectories is often limited by finite temporal resolution. We show that this limitation can invalidate any data-only upper bound on dissipation, even when all coordinates are observed exactly. For a two-dimensional isotropic Ornstein-Uhlenbeck particle with rotational drift, the continuous-time entropy production rate grows as $2\omega^2/\gamma$, whereas uniform sampling sees only the rotation angle modulo $2\pi$. More generally, for every finite deterministic set of sampling times, arbitrarily large rotation frequencies make the sampled path law approach that of an equilibrium particle in Kullback-Leibler divergence. No finite-sample test can therefore uniformly exclude arbitrarily large dissipation without an independent frequency cutoff.
+\end{abstract}
+
+\maketitle
+
+Thermodynamic inference asks how much dissipation can be deduced from observed trajectories when microscopic dynamics are only partly resolved. Coarse-graining contracts the Kullback-Leibler (KL) divergence between forward and time-reversed paths, so observed irreversibility supplies a lower bound on total entropy production \cite{seifert2012,busiello2019}. The converse question is less settled: can finite trajectory data place a finite upper bound on the underlying dissipation? Stroboscopic generator reconstruction can recover thermodynamic quantities in finite-state networks when sampling is sufficiently fast \cite{bauer2024}, and short-time current fluctuations can tightly estimate dissipation in suitable steady-state models \cite{manikandan2020}. Here we prove a complementary identifiability limit for a continuous diffusion. Even exact observation of every coordinate at any finite, predetermined set of times can fail to exclude arbitrarily large dissipation.
+
+We consider an overdamped particle in two dimensions, confined by an isotropic harmonic trap and driven by a nonconservative rotational force. Its dynamics are
+\begin{equation}
+ d\bm X_t = (-\gamma I + \omega J)\bm X_t\,dt + \sqrt{2D}\,d\bm W_t,
+ \qquad J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+ \label{eq:sde}
+\end{equation}
+where $\gamma>0$ is the relaxation rate, $D>0$ is the diffusion coefficient, and $\omega$ is the angular drift frequency. The stationary density is the equilibrium-looking Gaussian $\rho(\bm x)=(\gamma/2\pi D)\exp[-\gamma|\bm x|^2/(2D)]$, with covariance $(D/\gamma)I$. Yet its steady probability current is $\bm j(\bm x)=\omega J\bm x\,\rho(\bm x)$. The steady-state entropy production rate, in units of $k_{\rm B}$, is therefore
+\begin{equation}
+ \sigma(\omega)/k_{\rm B} = \int \frac{\bm j^T D^{-1}\bm j}{\rho}\,d\bm x
+ = \frac{2\omega^2}{\gamma}.
+ \label{eq:continuous}
+\end{equation}
+The stationary distribution is independent of $\omega$, while the circulating current and dissipation grow without bound \cite{godreche2019}.
+
+The exact transition kernel over an interval $\Delta$ is Gaussian,
+\begin{equation}
+ \begin{split}
+ \bm X_{t+\Delta}\mid \bm X_t=\bm x
+ &\sim \mathcal N\!\left(rR(\omega\Delta)\bm x,\,qI\right),\\
+ r&=e^{-\gamma\Delta},\qquad
+ q=\frac{D}{\gamma}(1-r^2),
+ \end{split}
+ \label{eq:kernel}
+\end{equation}
+where $R(\theta)=\cos\theta I+\sin\theta J$. Crucially, the noise covariance $qI$ does not depend on $\omega$. For uniform sampling, frequencies $\omega$ and $\omega+2\pi n/\Delta$ generate exactly the same sampled Markov chain for every integer $n$. The entropy production inferred from the sampled path, defined as the KL divergence rate between the sampled process and its time reverse, is
+\begin{equation}
+ \frac{\sigma_\Delta(\omega)}{k_{\rm B}}=
+ \frac{4r^2\sin^2(\omega\Delta)}{\Delta(1-r^2)}.
+ \label{eq:sampled}
+\end{equation}
+It is periodic in $\omega$ and vanishes whenever $\omega\Delta$ is an integer multiple of $\pi$, despite the strictly positive continuous-time rate in Eq.~(\ref{eq:continuous}) for $\omega\ne0$. Figure~\ref{fig:main}(a) contrasts the quadratic growth of the physical rate with the bounded, aliased sampled rate.
+
+\begin{figure*}[t]
+ \includegraphics[width=\textwidth]{aliasing_figure.pdf}
+ \caption{\label{fig:main}(a) Continuous-time entropy production rate $\sigma/k_{\rm B}=2\omega^2/\gamma$ (left axis, solid navy) and irreversibility rate of uniformly sampled paths (right axis, dashed red) versus rotation per sampling interval, for $\gamma\Delta=0.4$. The sampled rate is periodic and has exact zeros even as the continuous rate grows. (b) KL divergence between the sampled path law at frequency $\omega$ and its equilibrium counterpart for five fixed nonuniform observation times $0$, $0.31$, $\sqrt{2}$, $2.05$, and $2.77$ in units with $\gamma=1$. Blue points show frequencies $\omega=2\pi q$ for integers $q=1,\ldots,10^6$; orange markers identify near-alias frequencies where the four-step record is statistically close to equilibrium. The true entropy production at these points scales as $2\omega^2/\gamma$.}
+\end{figure*}
+
+The obstruction persists for nonuniform sampling. Let $0=t_0<t_1<\cdots<t_m$ be any fixed finite schedule and set $\Delta_j=t_j-t_{j-1}$. Write $P_\omega^{\rm samp}$ for the joint law of the exactly observed positions and take $P_0^{\rm samp}$ as the equilibrium reference with the same $\gamma$ and $D$. Since both models have the same stationary initial density and transition covariance, the chain rule for relative entropy gives the exact identity
+\begin{equation}
+ \KL(P_\omega^{\rm samp}\Vert P_0^{\rm samp})
+ =\sum_{j=1}^{m}\frac{4e^{-2\gamma\Delta_j}}{1-e^{-2\gamma\Delta_j}}
+ \sin^2\!\left(\frac{\omega\Delta_j}{2}\right).
+ \label{eq:kl}
+\end{equation}
+Simultaneous Diophantine approximation guarantees a sequence $\omega_n\to\infty$ for which every phase $\omega_n\Delta_j$ approaches an integer multiple of $2\pi$. Each term in Eq.~(\ref{eq:kl}) then tends to zero, so $\KL(P_{\omega_n}^{\rm samp}\Vert P_0^{\rm samp})\to0$, while Eq.~(\ref{eq:continuous}) diverges. By Pinsker's inequality, the total-variation distance between these finite-sample laws also tends to zero. Thus no test based on a fixed finite number of exact position measurements can have power uniformly above its false-positive rate against all sufficiently dissipative members of this model. The conclusion also holds for any finite number of independent repetitions, since their KL divergences add and still tend to zero along the approximating sequence.
+
+This result isolates the source of the ambiguity. A finite set of positions records propagators $e^{(-\gamma I+\omega J)\Delta_j}$, not the continuous generator itself. Different logarithms of the same or nearly the same propagators encode different rotations between observations. Under uniform sampling this is exact aliasing. For a finite irregular schedule, simultaneous approximation produces arbitrarily close aliases even when there is no exact common period. Figure~\ref{fig:main}(b) illustrates the latter case for five nonuniform observation times. At selected frequencies above $4\times10^5\gamma$, the KL divergence from the equilibrium sampled law falls below $4\times10^{-7}$ nats for the full four-step record, although the underlying entropy production rate is already above $3\times10^{11}k_{\rm B}\gamma$.
+
+The model is deliberately minimal and fully observed. The limitation does not arise from hidden coordinates, measurement noise, or a poor estimator. It is an identifiability property of sampling a continuous-time process with no imposed upper frequency. Physical systems eventually leave an overdamped description as frequencies rise, and finite torque or instrument bandwidth may impose a cutoff. Such information can restore a finite upper bound, but it is an independent physical prior rather than a consequence of the sampled positions alone. Our result complements lower-bound approaches to thermodynamic inference \cite{seifert2012,busiello2019,manikandan2020} and the finite-rate identifiability analyses for Markov networks \cite{bauer2024}. It gives an exact benchmark for deciding which claims about total dissipation are data-driven and which depend on assumptions about unresolved timescales.
+
+The transition kernel in Eq.~(\ref{eq:kernel}) also provides a direct numerical check. We generated $10^6$ independent stationary one-step pairs at $\gamma=0.8$, $D=1.2$, $\Delta=0.3$, and $\omega=2.3$. The empirical forward/reverse log-likelihood ratio was $2.6282\pm0.0035$ nats per sample, consistent with the exact value $2.6307$. The accompanying code regenerates this check and the curves in Fig.~\ref{fig:main} from the closed-form expressions.
+
+\section*{Conflicts of Interest}
+The submitting author(s) should complete this statement before submission.
+
+\section*{AI Use Disclosure}
+OpenAI Codex powered by GPT-6 (the client build identifier is not displayed) assisted with literature search, scientific reasoning, derivations, code generation, numerical analysis, figure production, and drafting. The closed-form transition identities were checked against a separate Monte Carlo calculation and the supplied reproducibility script. No independent human scientific verification was performed in preparing this draft. The submitting author(s) must independently verify all claims, revise this disclosure to describe their oversight, and take responsibility for the final manuscript.
+
+\section*{Data Availability}
+No external data were used. The analytic figure-generation and numerical-check code, fixed random seed, and numerical results are included in the accompanying reproducibility package.
+
+\bibliography{refs}
+
+\end{document}

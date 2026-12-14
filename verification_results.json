@@ -1,0 +1,43 @@
+{
+  "figure_analysis": {
+    "sample_times": [
+      0.0,
+      0.31,
+      1.4142135623730951,
+      2.05,
+      2.77
+    ],
+    "intervals": [
+      0.31,
+      1.104213562373095,
+      0.6357864376269047,
+      0.7200000000000002
+    ],
+    "near_alias_omegas": [
+      435424.7417875453,
+      4466088.11634325,
+      4901512.858130795,
+      5336937.59991834
+    ],
+    "near_alias_kl_nats": [
+      3.295082574013414e-07,
+      3.6804229795877663e-07,
+      1.0651514908615438e-09,
+      2.9310467502137055e-07
+    ],
+    "figure": "figures/aliasing_figure.pdf"
+  },
+  "monte_carlo_check": {
+    "seed": 87421,
+    "independent_stationary_pairs": 1000000,
+    "gamma": 0.8,
+    "diffusion": 1.2,
+    "delta": 0.3,
+    "omega": 2.3,
+    "exact_discrete_kl_per_sample_nats": 2.63071851652243,
+    "monte_carlo_discrete_kl_per_sample_nats": 2.628152950851547,
+    "monte_carlo_standard_error": 0.0034843702492943903,
+    "exact_sampled_entropy_rate_kB_per_time": 8.769061721741434,
+    "continuous_entropy_rate_kB_per_time": 13.224999999999998
+  }
+}
